@@ -215,6 +215,7 @@ section.sec{padding:40px 0 6px}
       <a href="videos.html">🎬 Videos</a>
       <a href="notification1.pdf" target="_blank">🔔 Notification</a>
       <a href="#about" id="aboutLink">ℹ️ आयोजन विवरण</a>
+      <a href="#" id="navAppLink" onclick="installApp();return false;">📲 App Download</a>
       <button class="admin-btn" id="adminBtn">🔐 Admin Login</button>
     </nav>
   </div>
@@ -224,7 +225,11 @@ section.sec{padding:40px 0 6px}
   <img class="biglogo" src="logo.png" alt="समिति लोगो">
   <h1>✨ <span>जय श्री कृष्ण</span> ✨</h1>
   <p>श्री कृष्ण जन्माष्टमी पूजा समिति भदीड़, मुहम्मदाबाद गोहना, मऊ — चार वर्षों (2023–2026) से जन्माष्टमी महोत्सव। समिति आप सभी ग्रामवासियों का स्वागत करती है।</p>
-  <div class="btns"><a class="btn p" href="donation.html">🙏 दान करें</a><a class="btn s" href="#members">👥 हमारे सदस्य</a></div>
+  <div class="btns">
+    <a class="btn p" href="donation.html">🙏 दान करें</a>
+    <a class="btn s" href="#members">👥 हमारे सदस्य</a>
+    <a class="btn s" href="#" id="heroAppLink" onclick="installApp();return false;">📲 Official App Download करें</a>
+  </div>
   <div class="hstats">
     <div><b id="hs1">4</b><small>आयोजन</small></div>
     <div><b id="hsMem">0</b><small>सदस्य</small></div>
@@ -275,7 +280,7 @@ section.sec{padding:40px 0 6px}
         <a href="https://www.google.com/maps/search/?api=1&query=Bhadir+Muhammadabad+Gohna+Mau+Uttar+Pradesh" target="_blank" rel="noopener">🗺️ Google Map पर देखें</a></div>
       <div><h4>📞 संपर्क करें</h4><a href="tel:8303233499">📱 8303233499</a><a href="mailto:satyamraj0017@gmail.com">📧 satyamraj0017@gmail.com</a></div>
     </div>
-    <div class="sh"><button id="shareWa">💬 WhatsApp पर शेयर करें</button><button id="copyLink">🔗 लिंक कॉपी करें</button></div>
+    <div class="sh"><button id="shareWa">💬 WhatsApp पर शेयर करें</button><button id="copyLink">🔗 लिंक कॉपी करें</button><button id="footerAppBtn" onclick="installApp()">📲 Official App Download करें</button></div>
     <div class="fb">© 2023–2026 श्री कृष्ण जन्माष्टमी पूजा समिति, भदीड़ | Created by Satyam | 🙏 जय श्री कृष्ण</div>
   </div>
 </footer>
@@ -302,6 +307,16 @@ section.sec{padding:40px 0 6px}
 
 <div class="lb" id="lb"><button class="c" id="lbC">✕</button><button class="pv" id="lbP">‹</button><button class="nx" id="lbN">›</button><img id="lbImg" alt="Full View"></div>
 
+<!-- APP PROMO POPUP -->
+<div class="ov" id="appOv"><div class="modal" style="text-align:center">
+  <button class="x" onclick="skipApp()">✕</button>
+  <img src="logo.png" alt="SKJPS App" style="width:72px;height:72px;border-radius:50%;border:3px solid var(--gold);object-fit:cover;margin:4px auto 10px;display:block">
+  <h2>📲 SKJPS App डाउनलोड करें</h2>
+  <p class="hint" style="margin-top:6px;font-size:13.5px">श्री कृष्ण जन्माष्टमी पूजा समिति का Official App इंस्टॉल करें और सभी updates, notification व gallery सबसे पहले पाएं।</p>
+  <button class="btn-main" id="appInstallBtn" onclick="installApp()">⬇️ App Install करें</button>
+  <button class="btn-main" style="background:#7f8c8d;margin-top:10px" onclick="skipApp()">⏭️ 2 घंटे के लिए Skip करें</button>
+</div></div>
+
 <!-- ADMIN LOGIN -->
 <div class="ov" id="loginOv"><div class="modal">
   <button class="x" onclick="closeOv('loginOv')">✕</button>
@@ -317,7 +332,16 @@ section.sec{padding:40px 0 6px}
   <button class="x" onclick="closeOv('panelOv')">✕</button>
   <h2>🛡️ Admin Panel — दान Verify करें</h2>
   <p class="hint" id="adUser"></p>
-  <p class="hint">⚠️ Verify करने से पहले अपने UPI app में UTR, नाम और राशि का payment जाँच लें।</p>
+
+  <div style="border:1.5px solid var(--gold);border-radius:14px;padding:14px;margin-top:14px;background:#fff7e8">
+    <label style="font-weight:700;font-size:13.5px;color:var(--mar)">📲 App APK Link (GitHub release link)</label>
+    <input type="url" id="apkInput" placeholder="https://github.com/user/repo/releases/download/v1/app.apk" style="width:100%;padding:11px 14px;border:1.5px solid var(--line);border-radius:10px;font-size:13.5px;margin-top:8px">
+    <button class="btn-main" style="margin-top:10px" onclick="saveApkLink()">💾 Link Save करें</button>
+    <div class="msg" id="apkMsg"></div>
+    <div class="hint" id="apkCurrent"></div>
+  </div>
+
+  <p class="hint" style="margin-top:16px">⚠️ Verify करने से पहले अपने UPI app में UTR, नाम और राशि का payment जाँच लें।</p>
   <div class="tabs" style="margin:12px 0 0"><button id="tabP" class="active" onclick="setTab('pending')">⏳ Pending</button><button id="tabV" onclick="setTab('verified')">✅ Verified</button></div>
   <div class="msg" id="adStatus"></div>
   <div id="pendList"><div class="hint">लोड हो रहा है...</div></div>
@@ -418,7 +442,7 @@ let tx = 0;
 $('lb').addEventListener('touchstart', e => tx = e.touches[0].clientX, { passive: true });
 $('lb').addEventListener('touchend', e => { const dx = e.changedTouches[0].clientX - tx; if (Math.abs(dx) > 50) stepLb(dx > 0 ? -1 : 1); });
 document.addEventListener('keydown', e => {
-  if (e.key === 'Escape') { closeLb(); closeOv('loginOv'); closeOv('panelOv'); closeAbout(); }
+  if (e.key === 'Escape') { closeLb(); closeOv('loginOv'); closeOv('panelOv'); closeOv('appOv'); closeAbout(); }
   if ($('lb').classList.contains('open')) { if (e.key === 'ArrowLeft') stepLb(-1); if (e.key === 'ArrowRight') stepLb(1); }
 });
 
@@ -472,11 +496,33 @@ firebase.initializeApp(firebaseConfig);
 const auth = firebase.auth(), db = firebase.firestore();
 db.settings({ experimentalAutoDetectLongPolling: true, merge: true });
 
+/* ═══ APP PROMO POPUP (link config saved in Firestore: config/app → apkUrl) ═══ */
+const SKIP_KEY = 'skjps_app_skip_until';
+let APP_LINK = '';
+function skipMs() { return 2 * 60 * 60 * 1000; } // 2 hours
+function isSkipped() {
+  const t = Number(localStorage.getItem(SKIP_KEY) || 0);
+  return t && Date.now() < t;
+}
+function setSkip() { localStorage.setItem(SKIP_KEY, String(Date.now() + skipMs())); }
+function skipApp() { closeOv('appOv'); setSkip(); }
+function installApp() {
+  if (APP_LINK) { window.open(APP_LINK, '_blank'); setSkip(); closeOv('appOv'); }
+  else { alert('📲 App link अभी उपलब्ध नहीं है। कृपया थोड़ी देर बाद प्रयास करें।'); }
+}
+function maybeShowAppPopup() {
+  if (APP_LINK && !isSkipped()) setTimeout(() => openOv('appOv'), 1400);
+}
+db.collection('config').doc('app').get().then(doc => {
+  APP_LINK = (doc.exists && doc.data().apkUrl) || '';
+  maybeShowAppPopup();
+}).catch(err => console.error('config/app load:', err));
+
 /* ═══ ADMIN ═══ */
 const openOv = id => { $(id).classList.add('open'); document.body.style.overflow = 'hidden'; };
 function closeOv(id) { $(id).classList.remove('open'); document.body.style.overflow = ''; }
 let unsub = null, user = null;
-$('adminBtn').onclick = () => { $('nav').classList.remove('open'); user ? (openOv('panelOv'), loadPending()) : openOv('loginOv'); };
+$('adminBtn').onclick = () => { $('nav').classList.remove('open'); user ? (openOv('panelOv'), loadPending(), loadApkIntoPanel()) : openOv('loginOv'); };
 auth.onAuthStateChanged(u => {
   user = u;
   $('adminBtn').textContent = u ? '🛡️ Admin Panel' : '🔐 Admin Login';
@@ -488,7 +534,7 @@ $('adLoginBtn').onclick = async function () {
   const e = $('adEmail').value.trim(), p = $('adPass').value;
   if (!e || !p) { m.textContent = 'Email और Password दर्ज करें।'; m.style.display = 'block'; return; }
   this.disabled = true; this.textContent = 'Please wait...';
-  try { await auth.signInWithEmailAndPassword(e, p); $('adPass').value = ''; closeOv('loginOv'); openOv('panelOv'); loadPending(); }
+  try { await auth.signInWithEmailAndPassword(e, p); $('adPass').value = ''; closeOv('loginOv'); openOv('panelOv'); loadPending(); loadApkIntoPanel(); }
   catch (err) {
     console.error(err);
     m.textContent = ['auth/invalid-credential', 'auth/wrong-password', 'auth/user-not-found'].includes(err.code) ? 'Email या Password गलत है।' : 'Login नहीं हो सका: ' + (err.code || 'error');
@@ -497,6 +543,27 @@ $('adLoginBtn').onclick = async function () {
 };
 $('adPass').addEventListener('keydown', e => { if (e.key === 'Enter') $('adLoginBtn').click(); });
 $('adLogoutBtn').onclick = async () => { await auth.signOut(); closeOv('panelOv'); };
+
+/* App link save (admin panel) */
+function loadApkIntoPanel() {
+  $('apkInput').value = APP_LINK || '';
+  $('apkCurrent').textContent = APP_LINK ? ('वर्तमान link: ' + APP_LINK) : 'अभी कोई link सेव नहीं है।';
+}
+async function saveApkLink() {
+  const m = $('apkMsg'); m.style.display = 'none';
+  const v = $('apkInput').value.trim();
+  if (!v) { m.style.color = '#b42318'; m.textContent = 'कृपया valid link डालें।'; m.style.display = 'block'; return; }
+  try {
+    await db.collection('config').doc('app').set({ apkUrl: v, updatedAt: firebase.firestore.FieldValue.serverTimestamp() }, { merge: true });
+    APP_LINK = v;
+    $('apkCurrent').textContent = 'वर्तमान link: ' + v;
+    m.style.color = '#14532d'; m.textContent = '✅ Link save हो गया।'; m.style.display = 'block';
+  } catch (err) {
+    console.error(err);
+    m.style.color = '#b42318'; m.textContent = '❌ Save नहीं हो सका: ' + (err.code || err.message); m.style.display = 'block';
+  }
+}
+
 let adTab = 'pending', adRun = 0;
 async function hashUtr(utr, salt) {
   const b = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(salt + utr));
